@@ -1,4 +1,4 @@
-import { BellRing, Cloud, Copy, FileText, Fingerprint, FolderLock, IdCard, MonitorSmartphone, Moon, RefreshCw, Share2, ShieldOff, type LucideIcon } from 'lucide-react';
+import { BellRing, Cloud, Copy, FileText, Fingerprint, FolderLock, IdCard, MonitorSmartphone, Moon, RefreshCw, Send, Share2, ShieldOff, type LucideIcon } from 'lucide-react';
 
 export const REPO = 'https://github.com/thekirankumarv/Vaultly-releases';
 export const RELEASES = `${REPO}/releases/latest`;
@@ -7,7 +7,7 @@ export const asset = (p: string) => `${process.env.NEXT_PUBLIC_BASE}/${p}`;
 
 export type Theme = 'light' | 'dark';
 
-const DARK = new Set(['10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27']);
+const DARK = new Set(['10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '33', '34', '35', '36', '37']);
 export const hasDark = (id: string) => DARK.has(id.slice(0, 2));
 export const shot = (id: string, theme: Theme = 'dark') => asset(`shots/${theme === 'dark' && hasDark(id) ? 'dark' : 'light'}/${id}.webp`);
 
@@ -17,7 +17,7 @@ export interface Shot {
   group: string;
 }
 
-export const GROUPS = ['Home', 'Wallet', 'Adding', 'IDs & docs', 'Family & Ask', 'Setup'] as const;
+export const GROUPS = ['Home', 'Wallet', 'Adding', 'IDs & docs', 'Sharing', 'Family & Ask', 'Setup'] as const;
 
 export const SHOTS: Shot[] = [
   { id: '12-home', title: 'Everything at a glance', group: 'Home' },
@@ -37,7 +37,12 @@ export const SHOTS: Shot[] = [
   { id: '19-id-card-back', title: 'Both sides kept', group: 'IDs & docs' },
   { id: '17-documents', title: 'Documents by category', group: 'IDs & docs' },
   { id: '20-document-pdf', title: 'PDFs show their first page', group: 'IDs & docs' },
+  { id: '37-id-peek', title: 'Press and hold to preview', group: 'IDs & docs' },
   { id: '08-docs-empty', title: 'Empty documents', group: 'IDs & docs' },
+  { id: '33-send', title: 'Send to another Vaultly user', group: 'Sharing' },
+  { id: '34-send-code', title: 'A code to open it', group: 'Sharing' },
+  { id: '35-receive', title: 'Added in one tap', group: 'Sharing' },
+  { id: '36-shared-timer', title: 'Auto-delete countdown', group: 'Sharing' },
   { id: '21-family', title: 'Family, kept separate', group: 'Family & Ask' },
   { id: '10-ask', title: 'Ask Vaultly', group: 'Family & Ask' },
   { id: '22-ask-answers', title: 'Answers you can copy', group: 'Family & Ask' },
@@ -87,6 +92,13 @@ export const FEATURES: { icon: LucideIcon; title: string; body: string; color: s
   { icon: ShieldOff, title: 'Screenshots blocked', body: 'Android blanks the screen while card details are showing.', color: '#FF6B8B' },
   { icon: Copy, title: 'One-tap copy', body: 'Number, name, expiry, CVV or any detail. Sensitive copies stay out of the clipboard preview.', color: '#22D3EE' },
   { icon: Share2, title: 'Share as PDF or image', body: 'Whatever you added it as, both sides in one share, saved straight to Downloads. Share a card with the number masked or in full, never the CVV.', color: '#FFB547' },
+  {
+    icon: Send,
+    title: 'Send to another Vaultly user',
+    body: 'Share an ID, document or card as an encrypted file on WhatsApp or any app. They add it in one tap, with an optional code and an auto-delete countdown.',
+    color: '#2EE59D',
+    wide: true,
+  },
   { icon: BellRing, title: 'Expiring soon', body: 'Validity dates are read for you, and Home shows what runs out next.', color: '#2EE59D' },
   {
     icon: FolderLock,
@@ -138,6 +150,10 @@ export const FAQ = [
     a: 'Keep a copy off the old phone with Google Drive or by copying your backup folder. On the new phone tap Restore from a backup, pick it and enter your passphrase. Cards, documents, family and settings all come back.',
   },
   { q: 'Will I lose data if I uninstall?', a: 'Not if a backup folder is chosen. Vaultly saves to it after every change, and the folder stays when the app is removed.' },
+  {
+    q: 'Can I send a document to another Vaultly user?',
+    a: 'Yes. Tap ⋯ → Send to Vaultly user, choose an auto-delete time and a code, and send the file on any chat app. They open it with Vaultly and add it in one tap, to themselves, family or a friend, with every image and detail intact.',
+  },
   { q: 'Can I keep my family’s cards too?', a: 'Yes. Add members in the Family tab. Their cards and documents stay separate from yours, and you can ask for them by name or relation: “dad’s PAN”.' },
   {
     q: 'Why isn’t it on the Play Store?',
