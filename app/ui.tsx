@@ -10,7 +10,7 @@ export const ease = [0.22, 1, 0.36, 1] as const;
 export const glide = { type: 'spring', stiffness: 260, damping: 40 } as const;
 
 type Release = { url: string; version: string; size: string };
-const FALLBACK: Release = { url: RELEASES, version: 'v1.0.0', size: '25 MB' };
+const FALLBACK: Release = { url: RELEASES, version: 'Latest', size: '25 MB' };
 let pending: Promise<Release> | undefined;
 
 const loadRelease = () =>
@@ -112,6 +112,13 @@ export function Phone({ id, alt, className = '', priority, theme }: { id: string
   const src = shot(id, t);
   return (
     <div className={`phone ${className}`}>
+      <div className="phone-skel" aria-hidden>
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
       <AnimatePresence initial={false}>
         <motion.img
           key={src}

@@ -7,7 +7,7 @@ export const PRIVACY = asset('privacy/');
 
 export type Theme = 'light' | 'dark';
 
-const DARK = new Set(['10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '33', '34', '35', '36', '37', '38', '39']);
+const DARK = new Set(['10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '33', '34', '35', '36', '37', '38', '39', '40']);
 export const hasDark = (id: string) => DARK.has(id.slice(0, 2));
 export const shot = (id: string, theme: Theme = 'dark') => asset(`shots/${theme === 'dark' && hasDark(id) ? 'dark' : 'light'}/${id}.webp`);
 
@@ -22,6 +22,7 @@ export const GROUPS = ['Home', 'Wallet', 'Adding', 'IDs & docs', 'Sharing', 'Fam
 export const SHOTS: Shot[] = [
   { id: '12-home', title: 'Everything at a glance', group: 'Home' },
   { id: '11-settings', title: 'Settings', group: 'Home' },
+  { id: '40-settings-backup', title: 'Drive sync and updates', group: 'Home' },
   { id: '06-home-empty', title: 'A fresh vault', group: 'Home' },
   { id: '13-wallet', title: 'Cards stacked, every bank visible', group: 'Wallet' },
   { id: '14-card-focused', title: 'Copy anything in one tap', group: 'Wallet' },

@@ -716,8 +716,57 @@ h4 {
   object-fit: cover;
   object-position: top;
   border-radius: 11cqw;
-  background: var(--bg);
   user-select: none;
+}
+
+/* Shown behind each screenshot until it loads */
+.phone-skel {
+  position: absolute;
+  inset: 3.4cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 5cqw;
+  padding: 22cqw 7cqw 0;
+  border-radius: 11cqw;
+  background: #0d0d14;
+  overflow: hidden;
+}
+.phone-skel i {
+  display: block;
+  height: 26cqw;
+  border-radius: 6cqw;
+  background: rgba(255, 255, 255, 0.05);
+}
+.phone-skel i:first-child {
+  width: 58%;
+  height: 9cqw;
+  border-radius: 3cqw;
+  margin-bottom: 4cqw;
+  background: rgba(255, 255, 255, 0.09);
+}
+.phone-skel i:nth-child(2) {
+  height: 11cqw;
+}
+.phone-skel i:nth-child(3) {
+  height: 44cqw;
+}
+.phone-skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: skel 1.6s ease-in-out infinite;
+}
+@keyframes skel {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone-skel::after {
+    animation: none;
+  }
 }
 
 .phone::after {

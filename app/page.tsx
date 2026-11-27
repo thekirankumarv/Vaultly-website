@@ -61,7 +61,7 @@ export default function Home() {
           <div className="hero-copy">
             <Reveal>
               <span className="pill">
-                <span className="pill-dot" /> New on Android · v1.0
+                <span className="pill-dot" /> Free on Android · no sign-up
               </span>
             </Reveal>
             <h1>
