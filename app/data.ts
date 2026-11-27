@@ -1,4 +1,4 @@
-import { BellRing, Cloud, Copy, FileText, Fingerprint, FolderLock, IdCard, MonitorSmartphone, Moon, RefreshCw, Send, Share2, ShieldOff, type LucideIcon } from 'lucide-react';
+import { BellRing, Cloud, Copy, FileText, Fingerprint, FolderLock, History, IdCard, Lock, MonitorSmartphone, Moon, RefreshCw, Send, Share2, ShieldOff, ZoomIn, type LucideIcon } from 'lucide-react';
 
 export const REPO = 'https://github.com/thekirankumarv/Vaultly-releases';
 export const RELEASES = `${REPO}/releases/latest`;
@@ -7,7 +7,7 @@ export const asset = (p: string) => `${process.env.NEXT_PUBLIC_BASE}/${p}`;
 
 export type Theme = 'light' | 'dark';
 
-const DARK = new Set(['10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '33', '34', '35', '36', '37']);
+const DARK = new Set(['10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '33', '34', '35', '36', '37', '38', '39']);
 export const hasDark = (id: string) => DARK.has(id.slice(0, 2));
 export const shot = (id: string, theme: Theme = 'dark') => asset(`shots/${theme === 'dark' && hasDark(id) ? 'dark' : 'light'}/${id}.webp`);
 
@@ -38,11 +38,13 @@ export const SHOTS: Shot[] = [
   { id: '17-documents', title: 'Documents by category', group: 'IDs & docs' },
   { id: '20-document-pdf', title: 'PDFs show their first page', group: 'IDs & docs' },
   { id: '37-id-peek', title: 'Press and hold to preview', group: 'IDs & docs' },
+  { id: '39-doc-magnifier', title: 'Magnifier for fine print', group: 'IDs & docs' },
   { id: '08-docs-empty', title: 'Empty documents', group: 'IDs & docs' },
   { id: '33-send', title: 'Send to another Vaultly user', group: 'Sharing' },
-  { id: '34-send-code', title: 'A code to open it', group: 'Sharing' },
+  { id: '34-send-code', title: 'Sent with the code', group: 'Sharing' },
   { id: '35-receive', title: 'Added in one tap', group: 'Sharing' },
   { id: '36-shared-timer', title: 'Auto-delete countdown', group: 'Sharing' },
+  { id: '38-share-history', title: 'Codes kept for 24 hours', group: 'Sharing' },
   { id: '21-family', title: 'Family, kept separate', group: 'Family & Ask' },
   { id: '10-ask', title: 'Ask Vaultly', group: 'Family & Ask' },
   { id: '22-ask-answers', title: 'Answers you can copy', group: 'Family & Ask' },
@@ -95,7 +97,7 @@ export const FEATURES: { icon: LucideIcon; title: string; body: string; color: s
   {
     icon: Send,
     title: 'Send to another Vaultly user',
-    body: 'Share an ID, document or card as an encrypted file on WhatsApp or any app. They add it in one tap, with an optional code and an auto-delete countdown.',
+    body: 'Share an ID, document or card as an encrypted file on WhatsApp or any app, with a ready message holding the code and a link to get Vaultly. They add it in one tap, with an optional auto-delete countdown.',
     color: '#2EE59D',
     wide: true,
   },
@@ -113,6 +115,15 @@ export const FEATURES: { icon: LucideIcon; title: string; body: string; color: s
   { icon: FileText, title: 'Smarter docs with Gemini', body: 'Optional, with your own free key. Private AI replaces names, numbers and dates before anything is sent.', color: '#FFB547' },
   { icon: IdCard, title: 'Any card you carry', body: 'Driving licence, RC, PAN, Aadhaar, voter ID, insurance, memberships and more.', color: '#FF6B8B' },
   { icon: MonitorSmartphone, title: 'App lock', body: 'Fingerprint, face or screen lock when Vaultly opens and after a minute away.', color: '#8B7CFF' },
+  {
+    icon: ZoomIn,
+    title: 'Magnifier for fine print',
+    body: 'Press and hold any page of a document and a round lens follows your finger. Works on photos and PDFs.',
+    color: '#22D3EE',
+    wide: true,
+  },
+  { icon: History, title: 'Share history', body: 'Codes you sent stay in Settings for 24 hours, hidden until you tap, ready to copy.', color: '#B18CFF' },
+  { icon: Lock, title: 'View only when timed', body: 'Items sent with auto-delete can’t be saved, shared, copied or screenshotted.', color: '#FF6B8B' },
 ];
 
 export const ASKS = [
@@ -152,7 +163,7 @@ export const FAQ = [
   { q: 'Will I lose data if I uninstall?', a: 'Not if a backup folder is chosen. Vaultly saves to it after every change, and the folder stays when the app is removed.' },
   {
     q: 'Can I send a document to another Vaultly user?',
-    a: 'Yes. Tap ⋯ → Send to Vaultly user, choose an auto-delete time and a code, and send the file on any chat app. They open it with Vaultly and add it in one tap, to themselves, family or a friend, with every image and detail intact.',
+    a: 'Yes. Tap ⋯ → Send to Vaultly user, choose an auto-delete time and a code, and tap Create and send. The file and a short message with the code go out together on any chat app. They open it with Vaultly and add it in one tap, to themselves, family or a friend, with every image and detail intact. Lost the code? Settings → Share history keeps it for 24 hours.',
   },
   { q: 'Can I keep my family’s cards too?', a: 'Yes. Add members in the Family tab. Their cards and documents stay separate from yours, and you can ask for them by name or relation: “dad’s PAN”.' },
   {

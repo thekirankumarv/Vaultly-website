@@ -420,7 +420,7 @@ export function ScanDemo() {
             </span>
             <div>
               <small>{k}</small>
-              <b>{phase === 'done' ? v : '— — —'}</b>
+              <b>{phase === 'done' ? v : '• • •'}</b>
             </div>
             {secret ? <Lock size={16} className="field-lock" /> : <Copy size={15} className="field-copy" />}
           </motion.div>
