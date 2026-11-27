@@ -366,9 +366,7 @@ export default function Home() {
             Report an issue
           </a>
           <a href="#faq">FAQ</a>
-          <a href={PRIVACY} target="_blank" rel="noreferrer">
-            Privacy
-          </a>
+          <a href={PRIVACY}>Privacy</a>
         </nav>
         <p>Android only · Screenshots use sample cards with made-up names</p>
       </footer>

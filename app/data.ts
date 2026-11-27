@@ -2,8 +2,8 @@ import { BellRing, Cloud, Copy, FileText, Fingerprint, FolderLock, History, IdCa
 
 export const REPO = 'https://github.com/thekirankumarv/Vaultly-releases';
 export const RELEASES = `${REPO}/releases/latest`;
-export const PRIVACY = 'https://thekirankumarv.github.io/Vaultly-releases/privacy.html';
 export const asset = (p: string) => `${process.env.NEXT_PUBLIC_BASE}/${p}`;
+export const PRIVACY = asset('privacy/');
 
 export type Theme = 'light' | 'dark';
 
