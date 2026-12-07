@@ -46,7 +46,7 @@ export const POLICY = `<p>Effective 27 November 2026</p>
 <p>Vaultly’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
 <h2>Sharing items</h2>
-<p>When you share a card or document, it goes only to the app you pick in the share menu. Payment cards are shared as text, with the number masked unless you choose otherwise, and never with the CVV.</p>
+<p>When you share a card or document, it goes only to the app you pick in the share menu. Payment cards are shared as text, with the number masked unless you choose to include the full number and CVV.</p>
 <p><strong>Send to Vaultly user:</strong> the item, its files and its details are encrypted into a .vaultly file on your phone and go only to the app you pick in the share menu. With a code, the file can't be opened without it. Nothing passes through a Vaultly server. The receiving phone keeps the item until its auto-delete time (if you set one) or until they delete it; you can't remove it remotely. The codes you send are kept encrypted on your phone for 24 hours in Share history, then removed.</p>
 
 <h2>Keeping and deleting your data</h2>
