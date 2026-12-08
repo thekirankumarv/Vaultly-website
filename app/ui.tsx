@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Download, Menu, Moon, Plus, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion, MotionConfig, useReducedMotion, useScroll, useSpring } from 'motion/react';
-import { createContext, use, useCallback, useEffect, useState, type ReactNode } from 'react';
+import { createContext, use, useCallback, useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { asset, FAQ, GROUPS, hasDark, RELEASES, shot, SHOTS, type Theme } from './data';
 
 export const ease = [0.22, 1, 0.36, 1] as const;
@@ -203,6 +203,20 @@ const LINKS = [
 export function Nav() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const [to, setTo] = useState<string>();
+  // Closing the sheet cancels an in-flight smooth scroll, so scroll once it has closed.
+  const go = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!open) return;
+    e.preventDefault();
+    setTo(e.currentTarget.hash);
+    setOpen(false);
+  };
+  const land = () => {
+    if (!to) return;
+    document.querySelector(to)?.scrollIntoView({ behavior: 'smooth' });
+    history.replaceState(null, '', to);
+    setTo(undefined);
+  };
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 24);
     on();
@@ -212,7 +226,7 @@ export function Nav() {
   return (
     <header className={`nav${solid || open ? ' nav-solid' : ''}`}>
       <div className="wrap nav-row">
-        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+        <a href="#top" className="brand" onClick={go}>
           <img src={asset('icon.webp')} alt="" width={32} height={32} />
           Vaultly
         </a>
@@ -231,11 +245,11 @@ export function Nav() {
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={land}>
         {open && (
           <motion.nav className="nav-sheet" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3, ease }}>
             {LINKS.map(([l, h]) => (
-              <a key={h} href={h} onClick={() => setOpen(false)}>
+              <a key={h} href={h} onClick={go}>
                 {l}
               </a>
             ))}
